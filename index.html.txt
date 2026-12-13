@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEVE+ SEGURANÇA - Gerador de Senhas</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <style>
+        :where([class^="ri-"])::before { content: "\f3c2"; }
+       
+        @font-face {
+            font-family: 'Montserrat';
+            src: url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+        }
+       
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #ffffff;
+        }
+       
+        .password-field::-webkit-input-placeholder {
+            color: white;
+        }
+       
+        input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #0000ff;
+            outline: none;
+            cursor: pointer;
+            position: relative;
+        }
+       
+        input[type="checkbox"]:checked::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #0000ff;
+        }
+       
+        .range-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: #e2e8f0;
+            outline: none;
+        }
+       
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #0000ff;
+            cursor: pointer;
+        }
+       
+        .range-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #0000ff;
+            cursor: pointer;
+            border: none;
+        }
+    </style>
+    <script>tailwind.config={theme:{extend:{colors:{primary:'#0000ff',secondary:'#4d4dff'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+</head>
+<body class="min-h-screen">
+    <header class="w-full py-5 px-6 flex justify-between items-center bg-white">
+        <div class="text-primary text-3xl font-bold tracking-wide">
+            <h1 class="font-bold" style="text-shadow: 2px 2px 4px rgba(0, 0, 255, 0.3);">LEVE+ SEGURANÇA</h1>
+        </div>
+        <button class="flex flex-col space-y-2 focus:outline-none">
+            <div class="w-8 h-1.5 bg-primary rounded-full"></div>
+            <div class="w-8 h-1.5 bg-primary rounded-full"></div>
+            <div class="w-8 h-1.5 bg-primary rounded-full"></div>
+        </button>
+    </header>
+
+
+    <main class="container mx-auto px-4 py-8 flex flex-col items-center">
+        <div class="w-full max-w-3xl">
+            <div class="mb-10 text-center">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Gerador de Senhas Seguras</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Crie senhas fortes e seguras para proteger suas contas online. Nosso gerador cria senhas aleatórias que são difíceis de adivinhar.</p>
+            </div>
+
+
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <div class="relative mb-6">
+                    <input type="text" id="password" class="password-field w-full bg-primary text-white text-xl py-4 px-5 rounded-full focus:outline-none" value="********" readonly>
+                    <button id="toggleVisibility" class="absolute right-4 top-1/2 transform -translate-y-1/2 w-8 h-8 flex items-center justify-center text-white">
+                        <i class="ri-eye-line ri-lg"></i>
+                    </button>
+                </div>
+
+
+                <div class="flex justify-center space-x-4 mb-8">
+                    <button id="generateBtn" class="bg-primary hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-full transition duration-300 !rounded-button whitespace-nowrap">
+                        Gerar
+                    </button>
+                    <button id="copyBtn" class="bg-primary hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-full transition duration-300 !rounded-button whitespace-nowrap">
+                        Copiar
+                    </button>
+                </div>
+
+
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-gray-700 mb-2 font-medium">Comprimento da senha</label>
+                        <div class="flex items-center space-x-4">
+                            <input type="range" id="passwordLength" min="6" max="32" value="12" class="range-slider flex-1">
+                            <span id="lengthValue" class="text-gray-800 font-medium">12</span>
+                        </div>
+                    </div>
+
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="flex items-center space-x-3">
+                            <input type="checkbox" id="uppercase" checked>
+                            <label for="uppercase" class="text-gray-700">Letras maiúsculas</label>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <input type="checkbox" id="lowercase" checked>
+                            <label for="lowercase" class="text-gray-700">Letras minúsculas</label>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <input type="checkbox" id="numbers" checked>
+                            <label for="numbers" class="text-gray-700">Números</label>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <input type="checkbox" id="symbols">
+                            <label for="symbols" class="text-gray-700">Símbolos</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+                <button class="bg-primary hover:bg-blue-700 text-white font-medium py-3 px-4 rounded-full transition duration-300 !rounded-button whitespace-nowrap flex items-center justify-center">
+                    Cartão
+                </button>
+                <button class="bg-primary hover:bg-blue-700 text-white font-medium py-3 px-4 rounded-full transition duration-300 !rounded-button whitespace-nowrap flex items-center justify-center">
+                    Pin
+                </button>
+                <button class="bg-primary hover:bg-blue-700 text-white font-medium py-3 px-4 rounded-full transition duration-300 !rounded-button whitespace-nowrap flex items-center justify-center">
+                    Redes sociais
+                </button>
+                <button class="bg-primary hover:bg-blue-700 text-white font-medium py-3 px-4 rounded-full transition duration-300 !rounded-button whitespace-nowrap flex items-center justify-center">
+                    E-mail
+                </button>
+                <button class="bg-primary hover:bg-blue-700 text-white font-medium py-3 px-4 rounded-full transition duration-300 !rounded-button whitespace-nowrap flex items-center justify-center">
+                    Streaming
+                </button>
+            </div>
+        </div>
+
+
+        <div class="mt-16 w-full max-w-3xl">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6">Dicas para senhas seguras</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="ri-shield-check-line ri-xl text-primary"></i>
+                    </div>
+                    <h4 class="text-lg font-semibold mb-2">Use senhas longas</h4>
+                    <p class="text-gray-600">Senhas com pelo menos 12 caracteres são mais difíceis de quebrar. Quanto mais longa, mais segura.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="ri-refresh-line ri-xl text-primary"></i>
+                    </div>
+                    <h4 class="text-lg font-semibold mb-2">Altere regularmente</h4>
+                    <p class="text-gray-600">Mude suas senhas a cada 3 meses para aumentar a segurança de suas contas online.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="ri-fingerprint-line ri-xl text-primary"></i>
+                    </div>
+                    <h4 class="text-lg font-semibold mb-2">Não reutilize senhas</h4>
+                    <p class="text-gray-600">Use senhas diferentes para cada conta. Isso evita que todas suas contas sejam comprometidas de uma vez.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="ri-lock-line ri-xl text-primary"></i>
+                    </div>
+                    <h4 class="text-lg font-semibold mb-2">Use um gerenciador</h4>
+                    <p class="text-gray-600">Um gerenciador de senhas ajuda a criar e armazenar senhas fortes para todos os seus serviços.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+    <footer class="bg-gray-50 py-10 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <p class="text-gray-600 mb-4">© 2025 LEVE+ SEGURANÇA. Todos os direitos reservados.</p>
+                <div class="flex justify-center space-x-6">
+                    <a href="#" class="text-gray-500 hover:text-primary">Termos de Uso</a>
+                    <a href="#" class="text-gray-500 hover:text-primary">Política de Privacidade</a>
+                    <a href="#" class="text-gray-500 hover:text-primary">Contato</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script id="passwordGenerator">
+        document.addEventListener('DOMContentLoaded', function() {
+            const passwordField = document.getElementById('password');
+            const toggleVisibilityBtn = document.getElementById('toggleVisibility');
+            const generateBtn = document.getElementById('generateBtn');
+            const copyBtn = document.getElementById('copyBtn');
+            const passwordLengthSlider = document.getElementById('passwordLength');
+            const lengthValue = document.getElementById('lengthValue');
+            const uppercaseCheckbox = document.getElementById('uppercase');
+            const lowercaseCheckbox = document.getElementById('lowercase');
+            const numbersCheckbox = document.getElementById('numbers');
+            const symbolsCheckbox = document.getElementById('symbols');
+           
+            let isPasswordVisible = false;
+            let currentPassword = '';
+           
+            // Update length value display
+            passwordLengthSlider.addEventListener('input', function() {
+                lengthValue.textContent = this.value;
+            });
+           
+            // Toggle password visibility
+            toggleVisibilityBtn.addEventListener('click', function() {
+                isPasswordVisible = !isPasswordVisible;
+                if (isPasswordVisible) {
+                    passwordField.value = currentPassword;
+                    toggleVisibilityBtn.innerHTML = '<i class="ri-eye-off-line ri-lg"></i>';
+                } else {
+                    passwordField.value = '*'.repeat(currentPassword.length);
+                    toggleVisibilityBtn.innerHTML = '<i class="ri-eye-line ri-lg"></i>';
+                }
+            });
+           
+            // Generate password
+            generateBtn.addEventListener('click', function() {
+                const length = passwordLengthSlider.value;
+                const hasUppercase = uppercaseCheckbox.checked;
+                const hasLowercase = lowercaseCheckbox.checked;
+                const hasNumbers = numbersCheckbox.checked;
+                const hasSymbols = symbolsCheckbox.checked;
+               
+                if (!hasUppercase && !hasLowercase && !hasNumbers && !hasSymbols) {
+                    alert('Por favor, selecione pelo menos um tipo de caractere.');
+                    return;
+                }
+               
+                currentPassword = generatePassword(length, hasUppercase, hasLowercase, hasNumbers, hasSymbols);
+               
+                if (isPasswordVisible) {
+                    passwordField.value = currentPassword;
+                } else {
+                    passwordField.value = '*'.repeat(currentPassword.length);
+                }
+               
+                // Show success message
+                const successMessage = document.createElement('div');
+                successMessage.className = 'fixed top-4 right-4 bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded shadow-md';
+                successMessage.innerHTML = 'Senha gerada com sucesso!';
+                document.body.appendChild(successMessage);
+               
+                setTimeout(() => {
+                    successMessage.remove();
+                }, 3000);
+            });
+           
+            // Copy password
+            copyBtn.addEventListener('click', function() {
+                if (currentPassword) {
+                    navigator.clipboard.writeText(currentPassword).then(function() {
+                        const copyMessage = document.createElement('div');
+                        copyMessage.className = 'fixed top-4 right-4 bg-blue-100 border-l-4 border-blue-500 text-blue-700 p-4 rounded shadow-md';
+                        copyMessage.innerHTML = 'Senha copiada para a área de transferência!';
+                        document.body.appendChild(copyMessage);
+                       
+                        setTimeout(() => {
+                            copyMessage.remove();
+                        }, 3000);
+                    });
+                }
+            });
+           
+            // Generate initial password
+            generateBtn.click();
+           
+            // Password generation function
+            function generatePassword(length, hasUppercase, hasLowercase, hasNumbers, hasSymbols) {
+                const uppercaseChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+                const lowercaseChars = 'abcdefghijklmnopqrstuvwxyz';
+                const numberChars = '0123456789';
+                const symbolChars = '!@#$%^&*()_+-=[]{}|;:,.<>?';
+               
+                let availableChars = '';
+                if (hasUppercase) availableChars += uppercaseChars;
+                if (hasLowercase) availableChars += lowercaseChars;
+                if (hasNumbers) availableChars += numberChars;
+                if (hasSymbols) availableChars += symbolChars;
+               
+                let password = '';
+                for (let i = 0; i < length; i++) {
+                    const randomIndex = Math.floor(Math.random() * availableChars.length);
+                    password += availableChars[randomIndex];
+                }
+               
+                return password;
+            }
+        });
+    </script>
+</body>
+</html>
