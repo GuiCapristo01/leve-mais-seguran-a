@@ -1,4 +1,4 @@
-Markdown
+
 # LEVE+ SEGURANÇA - Gerador de Senhas
 
 Interface web responsiva para geração de senhas fortes e aleatórias diretamente no navegador (client-side), sem envio de dados para servidores externos.
